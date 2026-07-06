@@ -1,0 +1,105 @@
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║          🚀 EComAI Platform - Quick Start Instructions           ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📋 BEFORE YOU START:
+═══════════════════════════════════════════════════════════════════
+1. ✓ Ensure MongoDB is running on localhost:27017
+2. ✓ Ensure Redis is running on localhost:6379 (optional)
+
+
+🎯 STEP 1: Install Dependencies (First Time Only)
+═══════════════════════════════════════════════════════════════════
+
+Open Command Prompt and run:
+> cd c:\studies\e-com
+> install.bat
+
+This will:
+- Install Python dependencies
+- Install Node.js dependencies  
+- Initialize database with products
+- Setup everything needed
+
+
+🚀 STEP 2: Start Backend API
+═══════════════════════════════════════════════════════════════════
+
+Open NEW Command Prompt:
+> cd c:\studies\e-com\backend\main-api
+> venv\Scripts\activate
+> uvicorn app.main:app --reload --port 8080
+
+Backend will start on: http://localhost:8080
+API Docs available at: http://localhost:8080/docs
+
+
+🌐 STEP 3: Start Frontend
+═══════════════════════════════════════════════════════════════════
+
+Open ANOTHER NEW Command Prompt:
+> cd c:\studies\e-com\frontend
+> npm run dev
+
+Frontend will start on: http://localhost:3000
+
+
+✅ STEP 4: Access Application
+═══════════════════════════════════════════════════════════════════
+
+Open browser: http://localhost:3000
+
+Create account:
+- Click "Sign In" → "Create Account"
+- Fill in your details
+- Start shopping!
+
+
+🔧 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════
+
+Backend won't start?
+→ Check MongoDB is running: mongosh --eval "db.version()"
+→ Check port 8080 is free
+→ Delete venv folder and re-run install.bat
+
+Frontend won't start?
+→ Delete node_modules and package-lock.json
+→ Run: npm install
+→ Check port 3000 is free
+
+No products showing?
+→ Run: cd backend\main-api
+→ Run: venv\Scripts\activate
+→ Run: python init_database.py
+
+
+📚 USEFUL COMMANDS
+═══════════════════════════════════════════════════════════════════
+
+Check MongoDB:
+> mongosh
+> use ecommerce_db
+> db.products.countDocuments()
+> db.orders.find().pretty()
+
+Reset Database:
+> cd backend\main-api
+> venv\Scripts\activate
+> python init_database.py
+
+View Logs:
+Backend logs: Check terminal running uvicorn
+Frontend logs: Check browser console (F12)
+
+
+🎉 YOU'RE READY!
+═══════════════════════════════════════════════════════════════════
+
+Backend: http://localhost:8080
+API Docs: http://localhost:8080/docs
+Frontend: http://localhost:3000
+
+Happy coding! 🚀
