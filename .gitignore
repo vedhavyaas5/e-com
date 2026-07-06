@@ -47,5 +47,8 @@ Thumbs.db
 # MongoDB data
 data/db/
 
+# Dataset (large files - excluded from repo)
+backend/dataset/
+
 # pytest
 .pytest_cache/
